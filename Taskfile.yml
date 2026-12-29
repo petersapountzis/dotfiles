@@ -1,0 +1,14 @@
+version: '3'
+tasks:
+  default:
+    desc: Preview changes to this account
+    cmds: [zsh -f scripts/install.zsh plan]
+  install:
+    desc: Back up and link dotfiles and include Git settings
+    cmds: [zsh -f scripts/install.zsh apply]
+  update:
+    desc: Fetch upstream snapshots and summarize changes for review
+    cmds: [zsh -f scripts/upstream.zsh]
+  test:
+    desc: Test setup in a disposable home directory
+    cmds: [zsh -f scripts/test.zsh]

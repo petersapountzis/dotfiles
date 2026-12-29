@@ -1,0 +1,7 @@
+brew "gh"
+brew "go"
+brew "go-task"
+brew "kubernetes-cli"
+brew "k9s"
+brew "tmux"
+brew "htop"
