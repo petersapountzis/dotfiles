@@ -1,0 +1,10 @@
+astral-sh.ty
+charliermarsh.ruff
+dbaeumer.vscode-eslint
+esbenp.prettier-vscode
+golang.go
+james-yu.latex-workshop
+ms-azuretools.vscode-containers
+ms-azuretools.vscode-docker
+openai.chatgpt
+openai.codex-audio

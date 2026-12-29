@@ -5,15 +5,26 @@ for file in scripts/*.zsh home/.z*; do zsh -fn "$file"; done
 tmp=$(mktemp -d)
 trap 'rm -rf -- "$tmp"' EXIT
 export HOME=$tmp ZDOTDIR=$tmp XDG_CONFIG_HOME=$tmp/.config GIT_CONFIG_GLOBAL=$tmp/.gitconfig
+ghost="$HOME/Library/Application Support/com.mitchellh.ghostty/config.ghostty"
+editor="$HOME/Library/Application Support/VSCodium/User/settings.json"
+mkdir -p "${ghost:h}"
+print previous > "$ghost"
 print original > "$HOME/.zshrc"
 git config --global user.name Example
 zsh -f scripts/install.zsh plan >/dev/null
 [[ ! -L $HOME/.zshrc && ! -e $HOME/.inputrc ]]
 zsh -f scripts/install.zsh apply >/dev/null
 [[ $(cat "$HOME"/.dotfiles-backup.*/.zshrc) == original ]]
+[[ -L $ghost && $ghost -ef ghostty/config.ghostty ]]
+[[ $(cat "$HOME"/.dotfiles-backup.*/Library/Application\ Support/com.mitchellh.ghostty/config.ghostty) == previous ]]
+[[ -f $editor && ! -L $editor ]]
+cmp "$editor" vscodium/settings.json
+print '{}' > "$editor"
 [[ $(zsh -f scripts/install.zsh apply) == 'apply complete' ]]
 [[ $(git config --global --includes user.name) == Example ]]
 [[ $(git config --global --includes alias.s) == status ]]
+[[ $(cat "$editor") == '{}' ]]
+[[ $(env -u GIT_PAGER git var GIT_PAGER) == delta ]]
 git recent >/dev/null
 zsh -f -c 'set -e; source ~/.zshenv; source ~/.zprofile; source ~/.zshrc; cd "$HOME"; mcd "test directory"; [[ $PWD == "$HOME/test directory" ]]'
 

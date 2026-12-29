@@ -67,3 +67,23 @@ the completion menu. At the end of a line, press Right Arrow to accept a
 dimmed suggestion from local history. Homebrew supplies zsh-autosuggestions
 and completions for tools like kubectl, gh and Task. uv and uvx generate
 their own completions when an interactive shell starts.
+
+## Navigation and diffs
+
+Run `brew bundle` before installing to provide delta, the configured Git pager.
+Press Ctrl-R to search history and Ctrl-T to insert a file path with fzf.
+Zoxide learns as you change directories. Try `z kohort` after visiting the
+project or `zi` for an interactive picker. Syntax highlighting loads last.
+In delta, use n and N to navigate files and q to exit.
+
+## Ghostty and VSCodium
+
+On macOS, `task install` backs up Ghostty's config.ghostty under its original
+relative path and links ghostty/config.ghostty. Reload Ghostty after edits.
+Keep private environment values out of this tracked file.
+
+VSCodium gets a copy of vscodium/settings.json only if no settings file exists.
+Existing settings stay local, including tool paths and trust preferences.
+Manually copy any new portable preferences into the template.
+Run `task extensions` with codium on PATH to install missing extensions from
+vscodium/extensions.txt. It leaves additional extensions installed.

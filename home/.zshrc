@@ -36,7 +36,12 @@ if [[ -o interactive ]]; then
   if (( $+commands[uvx] )); then eval "$(uvx --generate-shell-completion zsh)"; fi
   if (( $+commands[kubectl] )); then compdef k=kubectl; fi
 
+  if (( $+commands[fzf] )); then source <(fzf --zsh); fi
+  if (( $+commands[zoxide] )); then eval "$(zoxide init zsh)"; fi
+
   suggestions="${HOMEBREW_PREFIX:-/opt/homebrew}/share/zsh-autosuggestions/zsh-autosuggestions.zsh"
   if [[ -r $suggestions ]]; then source "$suggestions"; fi
-  unset suggestions
+  highlighting="${HOMEBREW_PREFIX:-/opt/homebrew}/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
+  if [[ -r $highlighting ]]; then source "$highlighting"; fi
+  unset suggestions highlighting
 fi

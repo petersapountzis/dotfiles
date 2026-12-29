@@ -8,3 +8,8 @@
 	recent = for-each-ref --sort=-committerdate --format=%(refname:short) --count=10 refs/heads
 [core]
 	editor = code -w
+	pager = delta
+[interactive]
+	diffFilter = delta --color-only
+[delta]
+	navigate = true

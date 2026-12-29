@@ -12,3 +12,14 @@ tasks:
   test:
     desc: Test setup in a disposable home directory
     cmds: [zsh -f scripts/test.zsh]
+  extensions:
+    desc: Install missing VSCodium extensions
+    cmds:
+      - |
+        set -e
+        installed=$(codium --list-extensions)
+        while IFS= read -r extension; do
+          if ! printf '%s\n' "$installed" | grep -Fxiq "$extension"; then
+            codium --install-extension "$extension" </dev/null
+          fi
+        done < vscodium/extensions.txt
