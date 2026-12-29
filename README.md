@@ -59,3 +59,11 @@ from the checkout root with the following command.
 ```sh
 git config --global --fixed-value --unset-all include.path "$PWD/gitconfig"
 ```
+
+## Completion
+
+Press Tab for command and file completions. Use the arrow keys to navigate
+the completion menu. At the end of a line, press Right Arrow to accept a
+dimmed suggestion from local history. Homebrew supplies zsh-autosuggestions
+and completions for tools like kubectl, gh and Task. uv and uvx generate
+their own completions when an interactive shell starts.

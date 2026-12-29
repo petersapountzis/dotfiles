@@ -25,3 +25,18 @@ mcd() {
 }
 serve() { python3 -m http.server "${1:-8000}" --bind 127.0.0.1; }
 if [[ -r $HOME/.zshrc.local ]]; then source "$HOME/.zshrc.local"; fi
+
+if [[ -o interactive ]]; then
+  if (( ! $+functions[compdef] )); then
+    autoload -Uz compinit
+    compinit -i
+  fi
+  zstyle ':completion:*' menu select
+  if (( $+commands[uv] )); then eval "$(uv generate-shell-completion zsh)"; fi
+  if (( $+commands[uvx] )); then eval "$(uvx --generate-shell-completion zsh)"; fi
+  if (( $+commands[kubectl] )); then compdef k=kubectl; fi
+
+  suggestions="${HOMEBREW_PREFIX:-/opt/homebrew}/share/zsh-autosuggestions/zsh-autosuggestions.zsh"
+  if [[ -r $suggestions ]]; then source "$suggestions"; fi
+  unset suggestions
+fi
